@@ -1,0 +1,44 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+*.local
+
+# IDE / Editor
+.code-workspace
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# TouchDesigner
+# Uncomment to ignore project files (often large/binary):
+# *.toe
+
+# Video / media outputs (large generated files)
+*.mp4
+*.mov
+*.avi
+*.mkv
+output_*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
