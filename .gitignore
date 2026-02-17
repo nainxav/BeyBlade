@@ -28,11 +28,11 @@ build/
 # *.toe
 
 # Video / media outputs (large generated files)
-*.mp4
-*.mov
-*.avi
-*.mkv
-output_*
+# *.mp4
+# *.mov
+# *.avi
+# *.mkv
+# output_*
 
 # OS
 .DS_Store
