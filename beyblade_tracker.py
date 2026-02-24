@@ -502,14 +502,25 @@ def main():
     fps_start_time = time.time()
     current_fps = 0
     
-    print("Processing... 'q' quit | 's' screenshot | 'd' debug | 'c' contrast | 'o' OSC toggle")
+    print("Processing... (LOOPING ENABLED - will restart at end)")
+    print("Controls: 'q' quit | 's' screenshot | 'd' debug | 'c' contrast | 'o' OSC toggle")
     show_debug = False
     contrast_enabled = ENABLE_CONTRAST
     
+    loop_count = 0
     while True:
         ret, frame = cap.read()
         if not ret:
-            break
+            # Loop video: seek back to beginning
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            loop_count += 1
+            print(f"\n[Loop {loop_count}] Video restarted. Press 'q' or Ctrl+C to stop.")
+            
+            # Reset background subtractor for clean loop
+            detector.bg_subtractor = cv2.createBackgroundSubtractorMOG2(
+                history=150, varThreshold=30, detectShadows=True
+            )
+            continue
         
         frame_count += 1
         fps_counter += 1
@@ -683,7 +694,7 @@ def main():
                 mask_colored = cv2.resize(mask_colored, (orig_width, orig_height))
             display_frame = np.hstack([display_frame, mask_colored])
         
-        cv2.imshow("Beyblade Tracker", display_frame)
+        #cv2.imshow("Beyblade Tracker", display_frame)
         
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
